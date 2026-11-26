@@ -1,0 +1,523 @@
+/* =========================================
+   1. Tokens (variabler)
+   ========================================= */
+:root {
+  /* Typsnitt */
+  --ff-main: system-ui, Arial, sans-serif;
+
+  /* Textstorlekar – skalar flytande med clamp() */
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-h3: clamp(1.1rem, 1rem + 0.5vw, 1.25rem);
+  --fs-h2: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+  --fs-h1: clamp(1.75rem, 1.2rem + 2.5vw, 3rem);
+
+  --fw-bold: 700;
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+
+  /* Färger – oklch(ljushet färgmättnad kulör) */
+  --clr-bg: oklch(98% 0.01 80);
+  --clr-surface: oklch(100% 0 0);
+  --clr-border: oklch(88% 0.02 80);
+  --clr-text: oklch(25% 0.02 60);
+  --clr-muted: oklch(45% 0.02 60);
+  --clr-light: oklch(100% 0 0);
+  --clr-accent: oklch(48% 0.14 45);
+  --clr-accent-hover: oklch(from var(--clr-accent) calc(l - 0.1) c h);
+  --clr-focus: oklch(45% 0.2 260);
+  --clr-overlay: oklch(15% 0.02 60 / 0.75);
+  --clr-valid: oklch(45% 0.12 150);
+  --clr-invalid: oklch(50% 0.19 25);
+
+  /* Avstånd – de större skalar flytande */
+  --space-xs: 0.375rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: clamp(1rem, 0.5rem + 2vw, 1.5rem);
+  --space-xl: clamp(1.5rem, 1rem + 3vw, 3rem);
+
+  --radius: 0.5rem;
+  --radius-pill: 999px;
+  --max-width: 65rem;
+}
+
+/* =========================================
+   2. Reset
+   Källa: Andy Bell, "A (more) Modern CSS Reset"
+   https://piccalil.li/blog/a-more-modern-css-reset/
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+h1,
+h2,
+h3 {
+  line-height: var(--lh-tight);
+  text-wrap: balance;
+}
+
+p {
+  max-inline-size: 65ch;
+  text-wrap: pretty;
+}
+
+ul[role="list"] {
+  list-style: none;
+}
+
+/* =========================================
+   3. Sidlayout (grid) och globalt
+   ========================================= */
+body {
+  min-block-size: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* header, main, footer */
+  font-family: var(--ff-main);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--clr-text);
+  background-color: var(--clr-bg);
+}
+
+main {
+  inline-size: min(100% - 2 * var(--space-md), var(--max-width));
+  margin-inline: auto;
+  padding-block: var(--space-xl);
+  display: grid;
+  gap: var(--space-xl);
+}
+
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); margin-block-end: var(--space-sm); }
+h3 { font-size: var(--fs-h3); }
+
+a {
+  color: var(--clr-accent);
+}
+
+a:hover {
+  color: var(--clr-accent-hover);
+}
+
+:focus-visible {
+  outline: 3px solid var(--clr-focus);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--clr-surface);
+  color: var(--clr-text);
+}
+
+.skip-link:focus-visible {
+  inset-block-start: var(--space-md);
+}
+
+/* Knapp – används för "Dela recept" och "Skicka recept" */
+.button {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-md);
+  border: none;
+  border-radius: var(--radius);
+  background-color: var(--clr-accent);
+  color: var(--clr-light);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: var(--clr-accent-hover);
+  color: var(--clr-light);
+}
+
+/* =========================================
+   4. Header och meny (flex)
+   ========================================= */
+.site-header,
+.site-footer {
+  /* max() gör att innehållet linjerar med main utan wrapper-div */
+  padding-inline: max(var(--space-md), (100% - var(--max-width)) / 2);
+  background-color: var(--clr-surface);
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding-block: var(--space-md);
+  border-block-end: 1px solid var(--clr-border);
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: var(--fw-bold);
+  color: var(--clr-text);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.nav-links a:not(.button) {
+  color: var(--clr-text);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+}
+
+.nav-links a:not(.button):hover {
+  color: var(--clr-accent);
+  text-decoration: underline;
+}
+
+.nav-links a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* =========================================
+   5. Startsidan
+   ========================================= */
+
+/* Hero: bild och text i samma grid-cell */
+.hero {
+  display: grid;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.hero > * {
+  grid-area: 1 / 1;
+}
+
+.hero img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.hero-content {
+  align-self: end;
+  padding: var(--space-lg);
+  background-color: var(--clr-overlay);
+  color: var(--clr-light);
+}
+
+/* Kategorier (flex) */
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.tag {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--clr-accent);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+}
+
+.tag:hover {
+  background-color: var(--clr-accent);
+  color: var(--clr-light);
+}
+
+/* Receptkort (grid utan media queries) */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-lg);
+}
+
+/* Inuti kortet (flex) */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-block-end: var(--space-md);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: var(--clr-surface);
+}
+
+.card img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.card h3,
+.card p {
+  padding-inline: var(--space-md);
+}
+
+.card p {
+  color: var(--clr-muted);
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--clr-accent);
+}
+
+/* =========================================
+   6. Receptsidan (grid med två kolumner)
+   ========================================= */
+.recipe {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  gap: var(--space-xl);
+}
+
+.recipe-image {
+  inline-size: 100%;
+  border-radius: var(--radius);
+}
+
+.intro {
+  margin-block: var(--space-md);
+  font-size: 1.125rem;
+}
+
+/* Fakta (flex) */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.facts div {
+  flex: 1;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  background-color: var(--clr-surface);
+  text-align: center;
+}
+
+.facts dt {
+  font-size: var(--fs-sm);
+  color: var(--clr-muted);
+}
+
+.facts dd {
+  font-weight: var(--fw-bold);
+}
+
+/* Ingredienser – överstrukna med :has() när de är ibockade */
+.ingredients {
+  display: grid;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-md);
+}
+
+.ingredients label {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  cursor: pointer;
+}
+
+.ingredients input {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  accent-color: var(--clr-accent);
+}
+
+.ingredients li:has(:checked) {
+  text-decoration: line-through;
+  color: var(--clr-muted);
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-sm);
+  padding-inline-start: var(--space-lg);
+}
+
+/* Serveringsförslag tar hela bredden */
+.serving {
+  grid-column: 1 / -1;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-lg);
+}
+
+.gallery figure {
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: var(--clr-surface);
+}
+
+.gallery img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.gallery figcaption {
+  padding: var(--space-sm) var(--space-md);
+}
+
+/* =========================================
+   7. Dela recept (formulär, en kolumn)
+   ========================================= */
+.share {
+  max-inline-size: 40rem;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-lg);
+  margin-block-start: var(--space-lg);
+}
+
+.form fieldset {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  background-color: var(--clr-surface);
+}
+
+.form legend {
+  padding-inline: var(--space-xs);
+  font-weight: var(--fw-bold);
+}
+
+.form label {
+  margin-block-start: var(--space-sm);
+}
+
+.form input:not([type="radio"]),
+.form select,
+.form textarea {
+  inline-size: 100%;
+  padding: var(--space-sm);
+  border: 2px solid var(--clr-border);
+  border-radius: var(--radius);
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.form-row div {
+  flex: 1 1 10rem;
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+}
+
+.radios input {
+  accent-color: var(--clr-accent);
+}
+
+/* Feedback efter att användaren lämnat fältet */
+.form input:user-valid,
+.form textarea:user-valid {
+  border-color: var(--clr-valid);
+}
+
+.form input:user-invalid,
+.form textarea:user-invalid {
+  border-color: var(--clr-invalid);
+}
+
+.error {
+  display: none;
+  color: var(--clr-invalid);
+  font-weight: var(--fw-bold);
+}
+
+.form input:user-invalid + .error {
+  display: block;
+}
+
+.form .button {
+  justify-self: start;
+  padding: var(--space-sm) var(--space-lg);
+}
+
+/* =========================================
+   8. Footer (flex)
+   ========================================= */
+.site-footer {
+  padding-block: var(--space-xl);
+  border-block-start: 1px solid var(--clr-border);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-xl);
+}
+
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.footer-nav a {
+  color: var(--clr-text);
+}
+
+.footer-nav a:hover {
+  color: var(--clr-accent);
+}
+
+.footer-heading {
+  margin-block-start: var(--space-sm);
+  font-weight: var(--fw-bold);
+}
+
+.copyright {
+  margin-block-start: var(--space-lg);
+  font-size: var(--fs-sm);
+  color: var(--clr-muted);
+}

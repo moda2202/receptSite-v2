@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Enkla vardagsrecept som alla kan laga." />
+    <title>Receptsajten – Enkla vardagsrecept</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Hoppa till huvudinnehåll</a>
+
+    <header class="site-header">
+      <a href="index.html" class="logo">Receptsajten</a>
+      <nav aria-label="Huvudmeny">
+        <ul role="list" class="nav-links">
+          <li><a href="index.html" aria-current="page">Recept</a></li>
+          <li><a href="#">Om sajten</a></li>
+          <li><a href="pages/dela-recept.html" class="button">Dela recept</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <!-- Hero: bild och text delar samma grid-cell -->
+      <section class="hero">
+        <img
+          src="images/hero.jpg"
+          width="800"
+          height="500"
+          alt="Hög med nygräddade pannkakor toppade med färska hallon och vispad grädde"
+        />
+        <div class="hero-content">
+          <h1>Enkla vardagsrecept</h1>
+          <p>Hitta goda, snabba och klassiska recept som fungerar varje gång.</p>
+        </div>
+      </section>
+
+      <!-- Kategorier (flex) -->
+      <nav aria-label="Receptkategorier">
+        <ul role="list" class="categories">
+          <li><a href="#" class="tag">Frukost</a></li>
+          <li><a href="#" class="tag">Middag</a></li>
+          <li><a href="#" class="tag">Efterrätt</a></li>
+          <li><a href="#" class="tag">Fika</a></li>
+        </ul>
+      </nav>
+
+      <!-- Receptkort (grid) -->
+      <section>
+        <h2>Populära recept</h2>
+        <div class="card-grid">
+          <article class="card">
+            <img src="images/hero.jpg" width="400" height="300" alt="" />
+            <h3><a href="pages/recept.html">Klassiska pannkakor</a></h3>
+            <p>30 min</p>
+          </article>
+
+          <article class="card">
+            <img src="images/pannkakor-1.jpg" width="400" height="300" alt="" />
+            <h3><a href="pages/recept.html">Pannkakor med sylt &amp; grädde</a></h3>
+            <p>45 min</p>
+          </article>
+
+          <article class="card">
+            <img src="images/pannkakor-2.jpg" width="400" height="300" alt="" />
+            <h3><a href="pages/recept.html">Pannkakor med apelsin</a></h3>
+            <p>15 min</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <p class="logo">Receptsajten</p>
+          <p>Enkla vardagsrecept som alla kan laga.</p>
+        </div>
+        <nav aria-label="Sidfotsmeny" class="footer-nav">
+          <a href="#">Om sajten</a>
+          <p class="footer-heading">Fler recept</p>
+          <ul role="list">
+            <li><a href="#">Frukost</a></li>
+            <li><a href="#">Middag</a></li>
+            <li><a href="#">Efterrätt</a></li>
+            <li><a href="#">Fika</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="copyright">© 2026 Receptsajten</p>
+    </footer>
+  </body>
+</html>

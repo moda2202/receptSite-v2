@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dela ditt eget recept med Receptsajten." />
+    <title>Dela recept – Receptsajten</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Hoppa till huvudinnehåll</a>
+
+    <header class="site-header">
+      <a href="../index.html" class="logo">Receptsajten</a>
+      <nav aria-label="Huvudmeny">
+        <ul role="list" class="nav-links">
+          <li><a href="../index.html">Recept</a></li>
+          <li><a href="#">Om sajten</a></li>
+          <li><a href="dela-recept.html" class="button" aria-current="page">Dela recept</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="share">
+        <h1>Dela ditt recept</h1>
+        <p>Har du ett favoritrecept? Fyll i formuläret så delar vi det med andra. Fält med * är obligatoriska.</p>
+
+        <form class="form" action="#" method="get" >
+          <fieldset>
+            <legend>Om receptet</legend>
+
+            <label for="name">Receptets namn *</label>
+            <input type="text" id="name" name="name" required />
+
+            <label for="category">Kategori</label>
+            <select id="category" name="category">
+              <option value="">Välj kategori</option>
+              <option>Frukost</option>
+              <option>Middag</option>
+              <option>Efterrätt</option>
+              <option>Fika</option>
+            </select>
+
+            <div class="form-row">
+              <div>
+                <label for="time">Tid i minuter</label>
+                <input type="number" id="time" name="time" min="1" max="120" required/>
+              </div>
+              <div>
+                <label for="portions">Antal portioner</label>
+                <input type="number" id="portions" name="portions" min="1" />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Svårighetsgrad</legend>
+            <div class="radios">
+              <label><input type="radio" name="level" value="latt" /> Lätt</label>
+              <label><input type="radio" name="level" value="medel" /> Medel</label>
+              <label><input type="radio" name="level" value="svar" /> Svår</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Receptet</legend>
+
+            <label for="ingredients">Ingredienser *</label>
+            <textarea id="ingredients" name="ingredients" rows="4" required></textarea>
+
+            <label for="steps">Gör så här *</label>
+            <textarea id="steps" name="steps" rows="4" required></textarea>
+          </fieldset>
+
+          <fieldset>
+            <legend>Om dig</legend>
+
+            <label for="author">Ditt namn</label>
+            <input type="text" id="author" name="author" autocomplete="name" />
+
+            <label for="email">E-post *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              required
+              aria-describedby="email-error"
+            />
+            <p class="error" id="email-error">✗ Ange en giltig e-postadress</p>
+          </fieldset>
+
+          <button type="submit" class="button">Skicka recept</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <p class="logo">Receptsajten</p>
+          <p>Enkla vardagsrecept som alla kan laga.</p>
+        </div>
+        <nav aria-label="Sidfotsmeny" class="footer-nav">
+          <a href="#">Om sajten</a>
+          <p class="footer-heading">Fler recept</p>
+          <ul role="list">
+            <li><a href="#">Frukost</a></li>
+            <li><a href="#">Middag</a></li>
+            <li><a href="#">Efterrätt</a></li>
+            <li><a href="#">Fika</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="copyright">© 2026 Receptsajten</p>
+    </footer>
+  </body>
+</html>
